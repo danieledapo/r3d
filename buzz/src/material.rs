@@ -1,6 +1,6 @@
 use rand::prelude::*;
 
-use geo::{ray::Ray, Vec3};
+use geo::{Vec3, ray::Ray};
 
 /// Enum over all the supported `Material`s. Each variant dictates how light
 /// interacts(reflects, refracts, etc..) with them. They're mainly composed of

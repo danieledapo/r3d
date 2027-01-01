@@ -8,7 +8,7 @@ use std::{
     path::Path,
 };
 
-use crate::{spatial_index::Shape, Aabb, Triangle};
+use crate::{Aabb, Triangle, spatial_index::Shape};
 
 /// Result type returned by `Mesh::load`.
 pub type Result<T> = std::result::Result<T, Error>;

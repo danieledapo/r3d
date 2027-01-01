@@ -1,5 +1,5 @@
 use geo::{
-    primitive::polyline::Polyline, ray::Ray, sdf::Sdf, spatial_index::Shape, v3, Aabb, Axis, Vec3,
+    Aabb, Axis, Vec3, primitive::polyline::Polyline, ray::Ray, sdf::Sdf, spatial_index::Shape, v3,
 };
 
 use crate::Object;

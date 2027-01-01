@@ -1,4 +1,4 @@
-use crate::{sphere, v3, Aabb, Vec3};
+use crate::{Aabb, Vec3, sphere, v3};
 
 use super::Sdf;
 

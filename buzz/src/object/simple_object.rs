@@ -1,6 +1,6 @@
-use geo::{ray::Ray, spatial_index::Shape, Aabb, Vec3};
+use geo::{Aabb, Vec3, ray::Ray, spatial_index::Shape};
 
-use crate::{material::Material, Hit, Object, Surface};
+use crate::{Hit, Object, Surface, material::Material};
 
 #[derive(Debug)]
 pub struct SimpleObject<S> {

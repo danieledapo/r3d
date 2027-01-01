@@ -1,4 +1,4 @@
-use geo::{ray::Ray, spatial_index::Intersection, util::image::Image, Vec3};
+use geo::{Vec3, ray::Ray, spatial_index::Intersection, util::image::Image};
 
 use std::convert::TryFrom;
 
@@ -7,8 +7,8 @@ use rand_xorshift::XorShiftRng;
 use rayon::prelude::*;
 
 use crate::{
-    material::{dielectric_bounce, lambertian_bounce, metal_bounce, Material},
     Camera, Environment, Object, Scene,
+    material::{Material, dielectric_bounce, lambertian_bounce, metal_bounce},
 };
 
 /// Simple struct to hold rendering params together.

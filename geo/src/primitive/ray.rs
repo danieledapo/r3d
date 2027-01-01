@@ -1,6 +1,6 @@
 use std::ops::Mul;
 
-use crate::{mat4::Mat4, Axis, Vec3};
+use crate::{Axis, Vec3, mat4::Mat4};
 
 /// A `Ray` is a line starting from a given point and going towards a given
 /// direction.

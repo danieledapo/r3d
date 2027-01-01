@@ -1,8 +1,9 @@
 use geo::{
+    Aabb, Triangle, Vec3,
     primitive::polyline::Polyline,
     ray::Ray,
     spatial_index::{Bvh, Intersection, Shape},
-    v3, Aabb, Triangle, Vec3,
+    v3,
 };
 
 use crate::{Facet, Object};

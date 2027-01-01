@@ -1,5 +1,5 @@
 use crate::ray::Ray;
-use crate::{v3, Aabb, Vec3};
+use crate::{Aabb, Vec3, v3};
 
 /// Return the infinite bounding box of an infinite plane.
 pub fn bbox() -> Aabb {

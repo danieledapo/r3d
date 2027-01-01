@@ -1,4 +1,4 @@
-use geo::{mat4::Mat4, sdf::*, v3, Vec3};
+use geo::{Vec3, mat4::Mat4, sdf::*, v3};
 use sketch_utils::opener;
 
 use buzz::*;

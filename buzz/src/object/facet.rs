@@ -1,6 +1,6 @@
-use geo::{ray::Ray, spatial_index::Shape, Aabb, Triangle, Vec3};
+use geo::{Aabb, Triangle, Vec3, ray::Ray, spatial_index::Shape};
 
-use crate::{material::Material, FacetGeometry, Hit, Object, Surface};
+use crate::{FacetGeometry, Hit, Object, Surface, material::Material};
 
 #[derive(Debug, PartialEq, Clone)]
 pub struct Facet<'a> {

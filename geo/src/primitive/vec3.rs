@@ -8,7 +8,7 @@ use rand::distr::StandardUniform;
 use rand::prelude::*;
 
 #[cfg(test)]
-use proptest::prelude::{self as pt, any, Strategy};
+use proptest::prelude::{self as pt, Strategy, any};
 
 use crate::Axis;
 

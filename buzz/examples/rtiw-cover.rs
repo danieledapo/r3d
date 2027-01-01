@@ -1,7 +1,7 @@
 use rand::prelude::*;
 
 use buzz::*;
-use geo::{v3, Vec3};
+use geo::{Vec3, v3};
 use sketch_utils::opener;
 
 const SKY_ENVIRONMENT: Environment =

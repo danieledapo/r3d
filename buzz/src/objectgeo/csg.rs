@@ -2,7 +2,7 @@
 //!
 //! [0]: https://en.wikipedia.org/wiki/Constructive_solid_geometry
 
-use geo::{ray::Ray, sdf::Sdf, spatial_index::Shape, Aabb, Vec3};
+use geo::{Aabb, Vec3, ray::Ray, sdf::Sdf, spatial_index::Shape};
 
 use crate::{Hit, Surface};
 

@@ -9,7 +9,7 @@ use std::{
     sync::Arc,
 };
 
-use crate::{mat4::Mat4, ray::Ray, v3, Aabb, Vec3};
+use crate::{Aabb, Vec3, mat4::Mat4, ray::Ray, v3};
 
 pub mod primitives;
 pub use primitives::*;

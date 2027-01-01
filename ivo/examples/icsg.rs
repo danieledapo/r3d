@@ -1,7 +1,7 @@
 use geo::{mat4::Mat4, sdf::*, v3};
 use sketch_utils::opener;
 
-use ivo::{dump_outlines_svg, render_outlines, Scene, SvgSettings};
+use ivo::{Scene, SvgSettings, dump_outlines_svg, render_outlines};
 
 pub fn main() {
     let rounded_cube = sphere(0.65) & cuboid(v3(1, 1, 1));

@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use geo::{v3, Vec3};
+use geo::{Vec3, v3};
 use sketch_utils::opener;
 
 use l::*;

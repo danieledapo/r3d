@@ -2,9 +2,9 @@ use std::{cmp::Reverse, collections::hash_map::Entry};
 
 use rustc_hash::{FxHashMap, FxHashSet};
 
-use crate::{Line, Scene, Voxel, IJ, XY};
+use crate::{IJ, Line, Scene, Voxel, XY};
 
-use super::{nearness, project_ij, project_iso, IsoTriangle, Orientation};
+use super::{IsoTriangle, Orientation, nearness, project_ij, project_iso};
 
 /// Render the Scene in 3D space into a set of visible lines.
 ///

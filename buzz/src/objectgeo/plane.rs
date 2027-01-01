@@ -1,4 +1,4 @@
-use geo::{plane, ray::Ray, spatial_index::Shape, Aabb, Vec3};
+use geo::{Aabb, Vec3, plane, ray::Ray, spatial_index::Shape};
 
 use crate::{Hit, Surface};
 

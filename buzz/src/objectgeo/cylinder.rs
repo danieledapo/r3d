@@ -1,4 +1,4 @@
-use geo::{v3, Aabb};
+use geo::{Aabb, v3};
 
 use crate::{Hit, Ray, Shape, Surface, Vec3};
 

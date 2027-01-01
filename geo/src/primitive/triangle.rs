@@ -1,8 +1,8 @@
 use rand::prelude::*;
 
 use crate::v3;
-use crate::{primitive::polyline::Polyline, spatial_index::Shape, Vec3};
-use crate::{ray::Ray, Aabb};
+use crate::{Aabb, ray::Ray};
+use crate::{Vec3, primitive::polyline::Polyline, spatial_index::Shape};
 
 /// A `Triangle` defined by three vertices.
 #[derive(Debug, Clone, PartialEq)]
@@ -134,11 +134,7 @@ impl Shape for Triangle {
         }
 
         let d = (e2.x * qx + e2.y * qy + e2.z * qz) * inv;
-        if d < 1e-9 {
-            None
-        } else {
-            Some(d)
-        }
+        if d < 1e-9 { None } else { Some(d) }
     }
 
     /// Return the bounding box of a triangle.

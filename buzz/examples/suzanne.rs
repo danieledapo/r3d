@@ -1,6 +1,6 @@
 use std::{env, path::Path};
 
-use geo::{mesh::load_mesh, v3, Vec3};
+use geo::{Vec3, mesh::load_mesh, v3};
 use sketch_utils::opener;
 
 use buzz::*;

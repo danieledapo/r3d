@@ -295,9 +295,9 @@ mod tests {
 
     use proptest::prelude::*;
 
+    use crate::Vec3;
     use crate::v3;
     use crate::vec3;
-    use crate::Vec3;
 
     #[test]
     fn test_new() {

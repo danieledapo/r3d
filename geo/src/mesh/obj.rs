@@ -1,6 +1,6 @@
 use std::{convert::TryFrom, io::BufRead};
 
-use crate::{v3, Triangle, Vec3};
+use crate::{Triangle, Vec3, v3};
 
 use super::{Error, Mesh, Result};
 

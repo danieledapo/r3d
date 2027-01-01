@@ -4,7 +4,7 @@ use std::f64::consts::PI;
 
 use rand::prelude::*;
 
-use geo::{ray::Ray, Vec3};
+use geo::{Vec3, ray::Ray};
 
 /// A `Camera` is an object that allows to cast rays towards a 3D point in world
 /// space that is calculated from a 2D point in screen space.

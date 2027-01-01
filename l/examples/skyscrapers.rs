@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use rand::prelude::*;
 
-use geo::{primitive::polyline::Polyline, spatial_index::Shape, v3, Aabb, Vec3};
+use geo::{Aabb, Vec3, primitive::polyline::Polyline, spatial_index::Shape, v3};
 use sketch_utils::opener;
 
 use l::*;

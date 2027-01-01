@@ -5,7 +5,7 @@ use std::{
 
 use rayon::prelude::*;
 
-use geo::{ray::Ray, spatial_index::Intersection, Aabb, Vec3};
+use geo::{Aabb, Vec3, ray::Ray, spatial_index::Intersection};
 
 use crate::{Camera, Polyline, Scene};
 

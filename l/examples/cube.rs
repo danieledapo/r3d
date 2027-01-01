@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use rand::prelude::*;
 
-use geo::{v3, Aabb, Vec3};
+use geo::{Aabb, Vec3, v3};
 use sketch_utils::opener;
 
 use l::*;

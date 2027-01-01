@@ -8,7 +8,7 @@ use std::{
 use byteorder::{LittleEndian, ReadBytesExt};
 
 use super::{Error, Mesh, Result};
-use crate::{v3, Triangle, Vec3};
+use crate::{Triangle, Vec3, v3};
 
 /// A STL format type.
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]

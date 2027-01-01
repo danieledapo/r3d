@@ -50,11 +50,7 @@ impl Shape for Vec3 {
         let t = ray.t_of(*self)?;
 
         // we're only interested in intersection on the ray and not its opposite
-        if t >= 0.0 {
-            Some(t)
-        } else {
-            None
-        }
+        if t >= 0.0 { Some(t) } else { None }
     }
 
     fn bounding_sphere(&self) -> (Vec3, f64) {

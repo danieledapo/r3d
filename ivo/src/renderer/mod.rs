@@ -1,4 +1,4 @@
-use crate::{Voxel, IJ, XY};
+use crate::{IJ, Voxel, XY};
 
 mod obj;
 mod scene;
@@ -6,7 +6,7 @@ mod svg;
 
 pub use obj::render_mesh;
 pub use scene::{render_outlines, render_triangles};
-pub use svg::{dump_outlines_svg, dump_triangles_svg, SvgSettings};
+pub use svg::{SvgSettings, dump_outlines_svg, dump_triangles_svg};
 
 /// Enum over the possible orientations a Triangle can have.
 ///

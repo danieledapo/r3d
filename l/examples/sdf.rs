@@ -1,6 +1,6 @@
 use std::{f64::consts::FRAC_1_PI, ops::Add, sync::Arc};
 
-use geo::{mat4::Mat4, sdf::*, v3, Axis, Vec3};
+use geo::{Axis, Vec3, mat4::Mat4, sdf::*, v3};
 
 use sketch_utils::opener;
 

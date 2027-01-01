@@ -4,8 +4,8 @@ mod simple_object;
 use std::ops::{Deref, DerefMut};
 
 use geo::{
-    spatial_index::{Intersection, Shape},
     Vec3,
+    spatial_index::{Intersection, Shape},
 };
 
 pub use facet::Facet;

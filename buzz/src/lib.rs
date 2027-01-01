@@ -10,9 +10,9 @@ mod renderer;
 use std::sync::Arc;
 
 use geo::{
+    Vec3,
     ray::Ray,
     spatial_index::{Bvh, Intersection, Shape},
-    Vec3,
 };
 
 pub use camera::Camera;

@@ -1,4 +1,4 @@
-use geo::{primitive::polyline::Polyline, ray::Ray, spatial_index::Shape, Triangle};
+use geo::{Triangle, primitive::polyline::Polyline, ray::Ray, spatial_index::Shape};
 
 use crate::Object;
 

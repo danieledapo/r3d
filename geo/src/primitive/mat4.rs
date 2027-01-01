@@ -1,6 +1,6 @@
 use std::ops::Mul;
 
-use crate::{v3, Vec3};
+use crate::{Vec3, v3};
 
 /// A 3D [affine transformation][0] matrix in homogeneous coordinates.
 ///

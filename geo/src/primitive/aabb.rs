@@ -1,6 +1,6 @@
 use std::ops::Mul;
 
-use crate::{mat4::Mat4, ray::Ray, v3, Vec3};
+use crate::{Vec3, mat4::Mat4, ray::Ray, v3};
 
 /// An [Axis aligned bounding box][0] useful for approximating the boundary of
 /// shapes.
@@ -372,9 +372,10 @@ mod tests {
             aabb.ray_intersection(&Ray::new(v3(1, 1, 1), v3(1, 0, 1))),
             Some((-1.0, -1.0))
         );
-        assert!(aabb
-            .ray_intersection(&Ray::new(v3(-11.0, 6.0, 1.0), v3(-1.0, 0.0, 1.0)))
-            .is_none());
+        assert!(
+            aabb.ray_intersection(&Ray::new(v3(-11.0, 6.0, 1.0), v3(-1.0, 0.0, 1.0)))
+                .is_none()
+        );
 
         let aabb = Aabb::from_points(vec![v3(-10.0, -1.0, -7.0), v3(0, 1, 1)]).unwrap();
         assert_eq!(
