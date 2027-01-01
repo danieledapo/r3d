@@ -159,10 +159,10 @@ where
         while let Some(n) = self.stack.pop() {
             match n {
                 Node::Leaf { data } => {
-                    if let Some(inter) = data.intersection(&self.ray) {
-                        if inter.t() >= 0.0 {
-                            return Some((data, inter));
-                        }
+                    if let Some(inter) = data.intersection(&self.ray)
+                        && inter.t() >= 0.0
+                    {
+                        return Some((data, inter));
                     }
                 }
 

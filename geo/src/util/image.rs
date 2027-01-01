@@ -42,6 +42,8 @@ impl<const PIXELS: usize> Image<PIXELS> {
 
     pub fn pixels_mut(&mut self) -> impl Iterator<Item = (u32, u32, &mut [u8])> {
         let w = usize::try_from(self.width).unwrap();
+
+        #[allow(clippy::chunks_exact_to_as_chunks)]
         self.data
             .chunks_exact_mut(PIXELS)
             .enumerate()

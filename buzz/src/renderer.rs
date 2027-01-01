@@ -227,10 +227,10 @@ fn sample_light(
 
     // check if `intersection` is in the shadow of another object or reaches
     // a light
-    if let Some((o, _t)) = scene.intersection(&light_ray) {
-        if let Material::Light { emittance } = o.material() {
-            return *emittance * diffuse;
-        }
+    if let Some(Material::Light { emittance }) =
+        scene.intersection(&light_ray).map(|(o, _)| o.material())
+    {
+        return *emittance * diffuse;
     }
 
     Vec3::zero()
