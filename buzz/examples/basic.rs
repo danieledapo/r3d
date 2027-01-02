@@ -5,7 +5,7 @@ use buzz::*;
 
 pub fn main() -> opener::Result<()> {
     let target = v3(0.0, 0.0, -1.0);
-    let camera = Camera::look_at(Vec3::zero(), target, v3(0, 1, 0), 90.0).with_focus(target, 0.25);
+    let camera = Camera::look_at(Vec3::zero(), target, v3(0, 1, 0), 90.0);
 
     let mut objects = SceneObjects::new();
     objects.push(SimpleObject::new(

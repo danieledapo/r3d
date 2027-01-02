@@ -1,6 +1,5 @@
 #![allow(clippy::useless_let_if_seq)]
 
-pub mod camera;
 pub mod material;
 pub mod object;
 pub mod objectgeo;
@@ -15,7 +14,7 @@ use geo::{
     spatial_index::{Bvh, Intersection, Shape},
 };
 
-pub use camera::Camera;
+pub use geo::{Camera, Projection};
 pub use material::Material;
 pub use object::*;
 pub use objectgeo::*;

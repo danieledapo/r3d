@@ -107,7 +107,12 @@ pub fn render_pixel(
 ) -> [u8; 3] {
     let mut c = (0..config.samples)
         .map(|_| {
-            let r = camera.cast_ray((x, y), (config.width, config.height), rng);
+            let r = camera.cast_ray(
+                f64::from(x) + rng.random::<f64>(),
+                f64::from(y) + rng.random::<f64>(),
+                f64::from(config.width),
+                f64::from(config.height),
+            );
             sample(scene, lights, &r, 0, rng, config)
         })
         .sum::<Vec3>()
