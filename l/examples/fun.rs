@@ -15,8 +15,7 @@ pub fn main() -> opener::Result<()> {
 
     let scene = Scene::new(vec![Arc::new(fun) as Arc<dyn Object>]);
 
-    let camera = Camera::look_at(v3(8, 8, 10), Vec3::zero(), v3(0, 0, 1))
-        .with_perspective_projection(30.0, 1.0, 0.01, 100.0);
+    let camera = Camera::look_at(v3(8, 8, 10), Vec3::zero(), v3(0, 0, 1), 30.0);
 
     let cfg = Settings {
         width: 1024.0,

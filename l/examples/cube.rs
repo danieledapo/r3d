@@ -26,8 +26,7 @@ pub fn main() -> opener::Result<()> {
 
     let scene = Scene::new(objects);
 
-    let camera = Camera::look_at(v3(-25.0, -25.0, -25.0), Vec3::zero(), v3(0, 1, 0))
-        .with_perspective_projection(60.0, 1.0, 0.01, 100.0);
+    let camera = Camera::look_at(v3(-25.0, -25.0, -25.0), Vec3::zero(), v3(0, 1, 0), 60.0);
 
     let cfg = Settings {
         width: 2048.0,

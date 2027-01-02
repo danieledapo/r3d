@@ -1,4 +1,3 @@
-pub mod camera;
 pub mod object;
 mod renderer;
 
@@ -10,7 +9,7 @@ use geo::{
     spatial_index::{Bvh, Intersection, Shape},
 };
 
-pub use camera::Camera;
+pub use geo::{Camera, Projection};
 pub use object::*;
 pub use renderer::*;
 

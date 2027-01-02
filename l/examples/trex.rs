@@ -30,8 +30,7 @@ pub fn main() -> opener::Result<()> {
             .collect::<Vec<_>>(),
     );
 
-    let camera = Camera::look_at(position, target, v3(0, 0, 1))
-        .with_perspective_projection(60.0, 1.0, 0.01, 10000.0);
+    let camera = Camera::look_at(position, target, v3(0, 0, 1), 60.0);
 
     let cfg = Settings {
         width: 2048.0,

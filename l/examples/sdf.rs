@@ -23,8 +23,7 @@ pub fn glitch_sdf() {
 
     let scene = Scene::new(objects);
 
-    let camera = Camera::look_at(position, target, v3(0, 0, 1))
-        .with_perspective_projection(45.0, 1.0, 0.001, 10000.0);
+    let camera = Camera::look_at(position, target, v3(0, 0, 1), 45.0);
 
     let cfg = Settings {
         width: 2048.0,
@@ -69,8 +68,7 @@ pub fn poke_sdf() {
 
     let scene = Scene::new(objects);
 
-    let camera = Camera::look_at(position, target, v3(0, 0, 1))
-        .with_perspective_projection(45.0, 1.0, 0.001, 10000.0);
+    let camera = Camera::look_at(position, target, v3(0, 0, 1), 45.0);
 
     let cfg = Settings {
         width: 2048.0,
@@ -160,8 +158,7 @@ pub fn main() -> opener::Result<()> {
 
     let scene = Scene::new(objects);
 
-    let camera = Camera::look_at(position, target, v3(0, 0, 1))
-        .with_perspective_projection(45.0, 1.0, 0.001, 10000.0);
+    let camera = Camera::look_at(position, target, v3(0, 0, 1), 45.0);
 
     let cfg = Settings {
         width: 2048.0,
