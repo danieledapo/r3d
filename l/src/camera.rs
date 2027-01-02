@@ -83,12 +83,25 @@ impl Camera {
         self.position
     }
 
-    /// Project the given point in 3D space to 2D as seen by this `Camera`.
-    pub fn project(&self, v: Vec3) -> Vec3 {
+    /// Project the given point in 3D space into screen coordinates `[x, y]`
+    /// in `[0, width] × [0, height]` with `(0, 0)` at the top-left.
+    ///
+    /// Returns `None` if the point lies outside the camera's near/far depth
+    /// range or behind the camera plane.
+    pub fn project(&self, v: Vec3, width: f64, height: f64) -> Option<[f64; 2]> {
         let p = v * &self.matrix;
 
         let m = &self.matrix.data;
         let w = m[3][0] * v.x + m[3][1] * v.y + m[3][2] * v.z + m[3][3];
-        p / w
+        if w <= 1e-9 {
+            return None;
+        }
+
+        let ndc = p / w;
+        if ndc.z < -1.0 || ndc.z > 1.0 {
+            return None;
+        }
+
+        Some([(ndc.x + 1.0) * 0.5 * width, (1.0 - ndc.y) * 0.5 * height])
     }
 }

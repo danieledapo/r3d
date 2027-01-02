@@ -5,19 +5,25 @@ use std::{
 
 use rayon::prelude::*;
 
-use geo::{Aabb, Vec3, ray::Ray, spatial_index::Intersection};
+use geo::{Vec3, ray::Ray, spatial_index::Intersection, v3};
 
 use crate::{Camera, Polyline, Scene};
 
 /// Simple struct to hold the rendering params together.
 #[derive(Debug, PartialEq, Clone)]
 pub struct Settings {
+    /// width of the output viewport in pixels.
+    pub width: f64,
+
+    /// height of the output viewport in pixels.
+    pub height: f64,
+
     /// the epsilon used to sample the paths in the scene to check for
     /// visibility.
     pub chop_eps: f64,
 
-    /// the epsilon used to simplify the lines after having checked for point
-    /// visibility.
+    /// the epsilon (in pixels) used to simplify the projected lines after
+    /// checking for visibility.
     pub simplify_eps: f64,
 }
 
@@ -29,11 +35,8 @@ pub struct Settings {
 /// `height`.
 #[derive(Debug, PartialEq, Clone)]
 pub struct SvgSettings<'s> {
-    /// width of the SVG viewbox
-    pub width: f64,
-
-    /// height of the viewbox
-    pub height: f64,
+    /// Rendering settings
+    pub render_settings: &'s Settings,
 
     /// stroke width of all the lines
     pub stroke_width: f64,
@@ -50,10 +53,6 @@ pub struct SvgSettings<'s> {
 
 /// Render the given `Scene` using the given `Camera` and `Settings`.
 pub fn render(camera: &Camera, scene: &Scene, settings: &Settings) -> Vec<Polyline> {
-    // the projection matrix returns points from (-1,-1,-1) to (1,1,1), points
-    // outside this area are outside of the clipping region
-    let clip_box = Aabb::cuboid(Vec3::zero(), 2.0);
-
     let is_visible = |p: Vec3| {
         // NOTE: here we fire the ray from the camera to the point because doing
         // the other way around wouldn't actually work since intersections,
@@ -68,6 +67,9 @@ pub fn render(camera: &Camera, scene: &Scene, settings: &Settings) -> Vec<Polyli
         }
     };
 
+    let in_viewport =
+        |[x, y]: [f64; 2]| x >= 0.0 && x <= settings.width && y >= 0.0 && y <= settings.height;
+
     let paths: Vec<_> = scene.objects.iter().flat_map(|o| o.paths()).collect();
 
     paths
@@ -78,10 +80,11 @@ pub fn render(camera: &Camera, scene: &Scene, settings: &Settings) -> Vec<Polyli
 
             let mut cur = Polyline::new();
             for p in path.chop(settings.chop_eps).iter() {
-                let projected = camera.project(p);
-
-                if clip_box.contains(&projected) && is_visible(p) {
-                    cur.push(projected);
+                if let Some(projected) = camera.project(p, settings.width, settings.height)
+                    && in_viewport(projected)
+                    && is_visible(p)
+                {
+                    cur.push(v3(projected[0], projected[1], 0.0));
                 } else if !cur.is_empty() {
                     out.push(cur.simplified(settings.simplify_eps));
                     cur = Polyline::new();
@@ -99,7 +102,9 @@ pub fn render(camera: &Camera, scene: &Scene, settings: &Settings) -> Vec<Polyli
 
 /// Dump to `path` the given `Polyline`s with the given settings.
 ///
-/// Note: The input `Polyline`s must be in [-1, 1].
+/// Note: The input `Polyline`s are in viewport coordinates matching
+/// `settings.render_settings.width` and `settings.render_settings.height`
+/// with `(0, 0)` at the top-left.
 pub fn dump_svg(path: &str, poylines: &[Polyline], settings: SvgSettings) -> io::Result<()> {
     let f = File::create(path)?;
     let mut f = BufWriter::new(f);
@@ -108,7 +113,7 @@ pub fn dump_svg(path: &str, poylines: &[Polyline], settings: SvgSettings) -> io:
         f,
         r#"<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {} {}">"#,
-        settings.width, settings.height
+        settings.render_settings.width, settings.render_settings.height
     )?;
 
     if poylines.is_empty() {
@@ -119,8 +124,8 @@ pub fn dump_svg(path: &str, poylines: &[Polyline], settings: SvgSettings) -> io:
         writeln!(
             f,
             r#"<rect x="0" y="0" width="{:.digits$}" height="{:.digits$}" stroke="none" fill="{}"/>"#,
-            settings.width,
-            settings.height,
+            settings.render_settings.width,
+            settings.render_settings.height,
             background,
             digits = settings.digits
         )?;
@@ -135,30 +140,20 @@ pub fn dump_svg(path: &str, poylines: &[Polyline], settings: SvgSettings) -> io:
         settings.stroke, settings.stroke_width
     )?;
 
-    // subtract the stroke width from the available dimensions so that the
-    // rendered lines are all inside the requested dimensions
-    let w2 = (settings.width - settings.stroke_width) / 2.0;
-    let h2 = (settings.height - settings.stroke_width) / 2.0;
-
     for path in poylines {
         if path.is_empty() {
             continue;
         }
 
         write!(f, r#"<polyline points=""#)?;
-        for mut p in path.iter() {
-            // invert y coordinate because in world space (0, 0) lies at the
-            // center and the y axis grows upwards while in image space (0, 0)
-            // is at the top left and y grows downwards.
-            p.y = -p.y;
-
+        for p in path.iter() {
             // ignore z value as it is meaningless at this point given that the
-            // 3d point has already been projected to a 2d point.
+            // 3d point has already been projected to a 2d screen point.
             write!(
                 f,
                 "{:.digits$},{:.digits$} ",
-                (p.x + 1.0) * w2,
-                (p.y + 1.0) * h2,
+                p.x,
+                p.y,
                 digits = settings.digits
             )?;
         }
@@ -170,11 +165,10 @@ pub fn dump_svg(path: &str, poylines: &[Polyline], settings: SvgSettings) -> io:
     Ok(())
 }
 
-impl SvgSettings<'_> {
-    pub fn new(width: f64, height: f64) -> Self {
+impl<'a> SvgSettings<'a> {
+    pub fn new(settings: &'a Settings) -> Self {
         Self {
-            width,
-            height,
+            render_settings: settings,
             stroke_width: 1.0,
             stroke: "black",
             background: Some("white"),

@@ -26,20 +26,19 @@ pub fn glitch_sdf() {
     let camera = Camera::look_at(position, target, v3(0, 0, 1))
         .with_perspective_projection(45.0, 1.0, 0.001, 10000.0);
 
-    let paths = render(
-        &camera,
-        &scene,
-        &Settings {
-            chop_eps: 0.01,
-            simplify_eps: 0.001,
-        },
-    );
+    let cfg = Settings {
+        width: 2048.0,
+        height: 2048.0,
+        chop_eps: 0.01,
+        simplify_eps: 1.0,
+    };
+
+    let paths = render(&camera, &scene, &cfg);
     dump_svg(
         "glitch_sdf.svg",
         &paths,
         SvgSettings {
-            width: 2048.0,
-            height: 2048.0,
+            render_settings: &cfg,
             stroke_width: 3.0,
             stroke: "white",
             background: Some("black"),
@@ -73,20 +72,18 @@ pub fn poke_sdf() {
     let camera = Camera::look_at(position, target, v3(0, 0, 1))
         .with_perspective_projection(45.0, 1.0, 0.001, 10000.0);
 
-    let paths = render(
-        &camera,
-        &scene,
-        &Settings {
-            chop_eps: 0.01,
-            simplify_eps: 0.001,
-        },
-    );
+    let cfg = Settings {
+        width: 2048.0,
+        height: 2048.0,
+        chop_eps: 0.01,
+        simplify_eps: 1.0,
+    };
+    let paths = render(&camera, &scene, &cfg);
     dump_svg(
         "poke_sdf.svg",
         &paths,
         SvgSettings {
-            width: 2048.0,
-            height: 2048.0,
+            render_settings: &cfg,
             stroke_width: 1.0,
             stroke: "black",
             background: None,
@@ -166,22 +163,18 @@ pub fn main() -> opener::Result<()> {
     let camera = Camera::look_at(position, target, v3(0, 0, 1))
         .with_perspective_projection(45.0, 1.0, 0.001, 10000.0);
 
-    let paths = render(
-        &camera,
-        &scene,
-        &Settings {
-            chop_eps: 0.01,
-            simplify_eps: 0.001,
-        },
-    );
+    let cfg = Settings {
+        width: 2048.0,
+        height: 2048.0,
+        chop_eps: 0.01,
+        simplify_eps: 1.0,
+    };
+    let paths = render(&camera, &scene, &cfg);
     dump_svg(
         "sdf.svg",
         &paths,
         SvgSettings {
-            // width: 793.7007874015749,
-            // height: 944.8818897637797,
-            width: 2048.0,
-            height: 2048.0,
+            render_settings: &cfg,
             stroke_width: 3.0,
             stroke: "black",
             background: Some("white"),
