@@ -1,8 +1,10 @@
 pub mod bvh;
 pub mod kdtree;
+pub mod spatial_grid;
 
 pub use bvh::Bvh;
 pub use kdtree::KdTree;
+pub use spatial_grid::SpatialGrid2D;
 
 use crate::ray::Ray;
 use crate::{Aabb, Vec3};
